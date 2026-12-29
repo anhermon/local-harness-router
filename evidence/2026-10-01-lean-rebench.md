@@ -1,11 +1,10 @@
 # Lean-prompt rebench — LHR map update (2026-10-01)
 
 **When:** 2026-10-01 ~14:53–15:18 IDT (Asia/Jerusalem)  
-**Arena tip:** `anhermon/harness-arena` @ `834d891` (PR #11 — `--lean-prompt`)  
+**Arena tip:** Harness Arena at `834d891` with `--lean-prompt`\
 **Model (unless noted):** `ollama/qwen2.5:3b-instruct`  
 **Gate:** `arena-daily check` objective files (not skeleton PASS)  
-**Source dogfood note:** harness-arena-daily-driver `evidence/LEAN-REBENCH-2026-10-01.md`  
-**Engineering ping:** `ENGINEERING_PING.md` (dogfood did not edit LHR)
+**Verification:** Inspect the generated files for each historical run ID below and apply the objective checks in the run notes. The original run artifacts are private.
 
 ## Quality bar applied
 

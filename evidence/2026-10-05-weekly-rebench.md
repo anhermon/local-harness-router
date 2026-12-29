@@ -1,11 +1,11 @@
 # Weekly rebench — 2026-10-05 08:52–09:12 IDT (tip `834d891` vs old `a03fe02`)
 
 **When:** 2026-10-05 ~08:52–09:12 IDT (Asia/Jerusalem)  
-**Arena tip:** `/workspace/harness-arena-daily-driver/repo` @ `834d891` (= GitHub HEAD), `:5190`, runs in `/workspace/harness-arena-daily-driver/runs`.  
-**A/B control:** `/workspace/harness-arena-working` @ `a03fe02` (the checkout the 09-29 promotions came from), `:5188`, runs in `runs-dogfood/`.  
+**Arena tip:** Harness Arena at `834d891`.\
+**A/B control:** Harness Arena at `a03fe02`, the checkout used for the September 29 promotions.\
 **Cell:** `opencode:ollama/qwen2.5:3b-instruct`, `-t code`, default (non-lean) prompt, serialized.  
 **Models on box:** `qwen2.5:3b-instruct`, `qwen2.5:0.5b`, `qwen3.5:4b`, `qwen3.5:4b-fast` (alias of same 4b weights from 09-29 Modelfile experiments, not a new model, so no exploratory type run). Ollama was down at start and was restarted.  
-**Source:** Dogfooding `ENGINEERING_PING-2026-10-05.md` + daily-driver `EVIDENCE.md` top section. Dogfooding opened every output file and did not rely on the arena PASS.
+**Verification:** The evaluator inspected each generated file alongside the arena score. The original run artifacts are private.
 
 ## Quality bar applied
 
@@ -24,7 +24,7 @@
 | `20261005-091017` | tip `834d891` | extract (Nocturne, repeat) | FAIL 0.00 | **FAIL**: write call as `<XML>` text, JSON fenced; no files |
 | `20261005-090729` | `a03fe02` | extract (Nocturne) | PASS 1.00 | PASS: `result.json` exact match |
 | `20261005-091057` | `a03fe02` | extract (Nocturne, repeat) | PASS 1.00 | **FAIL**: valid object followed by trailing prose → invalid JSON |
-| `20261005-085512` | tip `834d891` | rewrite (new prompt, review postpone) | FAIL 0.00 | **FAIL**: wrote `rewrite.md`/`SOLUTION.md` to `/workspace/harness-arena-daily-driver/` (outside cell; quarantined to `evidence/misplaced-20261005-085512/`); text barely rewritten |
+| `20261005-085512` | tip `834d891` | rewrite (new prompt, review postpone) | FAIL 0.00 | **FAIL**: wrote `rewrite.md`/`SOLUTION.md` to the arena workspace outside the benchmark cell; text barely rewritten |
 | `20261005-090523` | tip `834d891` | rewrite (09-29 picnic prompt) | PASS 1.00 | **FAIL**: rewrite says "canceled" (meaning changed) and `rewrite.md` polluted with a `**SOLUTION.md**` line; SOLUTION.md word count wrong |
 | `20261005-090829` | `a03fe02` | rewrite (picnic) | PASS 1.00 | PASS: 17-word rewrite, keeps "rescheduled" meaning (SOLUTION.md count wrong, ignored) |
 

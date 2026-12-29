@@ -4,7 +4,7 @@
 **Arena tip:** harness-arena@`e529fbe` (#13 compile-gate tip; confinement from #12)  
 **Matrix:** 3 rounds × {granite4.2:3b, qwen3.5:4b, minicpm5-2b-16k:2b} × {little-coder, pi} × {fizz/tiny_code, extract, rewrite}, plus baseline `little-coder:ollama/qwen2.5:3b-instruct`.  
 **Cell flags:** Ollama `OLLAMA_CONTEXT_LENGTH=16384`; new models used `-e off` + `--lean-prompt` + `-t code`; baseline LC used lean without `@off`.  
-**Source:** Dogfooding `ENGINEERING_PING-2026-10-08-newmodels.md` + `/workspace/newmodel-bench-2026-10-08/REPORT.md`.
+**Verification:** Compare the generated files with the objective checks and the arena scores summarized below. The original run artifacts are private.
 
 ## Quality bar applied
 
@@ -56,7 +56,7 @@ harness-arena #17 (`fccad9d`) changed confinement to judge where a write landed.
 The same replay on the comparators gives granite4.2:3b LC 9/9, granite4.2:3b pi 9/9, and qwen3.5:4b pi 8/9 (210917, lowercase `solution.md`). LC qwen3.5 therefore meets the bar granite and pi+qwen3.5 were promoted on, and is raised to **high** on all three tasks.
 
 Supporting evidence:
-- Live re-run `20261008-225605` on a scratch #17+#18 arena (real little-coder, 16k): **PASS 1.00**, `remappedWrites` = `/fizz.py`, `/SOLUTION.md`. Run data is in Dogfooding's `lhr-newmodels-lgtm-2026-10-08/runs-real/`.
+- Live re-run `20261008-225605` on a scratch #17+#18 arena (real little-coder, 16k): **PASS 1.00**, `remappedWrites` = `/fizz.py`, `/SOLUTION.md`.
 - Host `/fizz.py`, `/SOLUTION.md`, `/result.json` and `/rewrite.md` are absent.
 
 Caveat: the rating requires harness-arena ≥ `d44b94d`. Arenas before #17 (`fccad9d`) falsely fail these cells, and before #18 (`d44b94d`) little-coder has no `ollama/qwen3.5:4b` entry in `little-coder-models.json`.
